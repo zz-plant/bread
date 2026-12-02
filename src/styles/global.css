@@ -237,6 +237,15 @@ hr {
 
 /* Link cards: a whole tile is the tap target. */
 
+.archive-map {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 1rem;
+}
+
 .tile {
 	position: relative;
 	display: grid;

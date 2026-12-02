@@ -1,0 +1,39 @@
+---
+import CardLink from "../components/CardLink.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Served with status 404 for any unknown path (`not_found_handling` in
+// wrangler.jsonc), so it names no canonical URL and stays out of the index.
+const destinations = [
+	{
+		href: "/",
+		title: "Home",
+		description: "Events, people, and mixes from the whole run.",
+	},
+	{
+		href: "/archive/",
+		title: "Archive",
+		description: "Flyers, lineups, radio, and links from 2015–2024.",
+	},
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="There is no BREAD page at this address."
+  noindex
+>
+  <header class="page-header">
+    <h1>Page not found</h1>
+    <p class="intro">There is no page at this address. The link may be mistyped, or the page may have moved.</p>
+  </header>
+
+  <ul class="archive-map">
+    {destinations.map((destination) => (
+      <li class="tile">
+        <CardLink href={destination.href} label={destination.title} />
+        <p>{destination.description}</p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

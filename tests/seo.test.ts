@@ -1,6 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isSitemapPage, redirects } from "../astro.config.mjs";
+import { sitemapLastmod, sitemapSources } from "../scripts/sitemap-lastmod.mjs";
 import { toDocumentTitle } from "../src/utils/content";
 
 const read = (path: string) =>
@@ -102,6 +104,45 @@ describe("SEO", () => {
 		for (const path of ["/", "/story/", "/archive/", "/archive/timeline/"]) {
 			expect(isSitemapPage(`https://bread.fm${path}`)).toBe(true);
 		}
+	});
+
+	it("dates each sitemap URL from sources that exist", () => {
+		for (const [pathname, sources] of Object.entries(sitemapSources)) {
+			expect(isSitemapPage(`https://bread.fm${pathname}`), pathname).toBe(true);
+			for (const source of sources.filter((path) => !path.startsWith(":("))) {
+				expect(
+					existsSync(new URL(`../${source}`, import.meta.url)),
+					source,
+				).toBe(true);
+			}
+		}
+	});
+
+	it("gives a sitemap URL its own last commit date, never a default", () => {
+		const shallow =
+			execFileSync("git", ["rev-parse", "--is-shallow-repository"], {
+				encoding: "utf8",
+			}).trim() !== "false";
+		const lastCommit = (path: string) =>
+			new Date(
+				execFileSync(
+					"git",
+					["log", "-1", "--format=%cI", "--", `:(literal)${path}`],
+					{ encoding: "utf8" },
+				).trim(),
+			).toISOString();
+
+		expect(sitemapLastmod("/not-a-page/")).toBeUndefined();
+		if (shallow) {
+			// No history to read: the sitemap goes out without <lastmod>.
+			return;
+		}
+		expect(sitemapLastmod("/archive/overview/")).toBe(
+			["src/pages/archive/[...slug].astro", "src/content/archive/overview.md"]
+				.map(lastCommit)
+				.sort()
+				.at(-1),
+		);
 	});
 
 	it("defines redirects in astro.config.mjs instead of page stubs", () => {

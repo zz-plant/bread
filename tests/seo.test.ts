@@ -55,9 +55,8 @@ describe("SEO", () => {
 	it("adds BREAD to a title once, only when the title lacks it", () => {
 		expect(toDocumentTitle("Event List")).toBe("Event List · BREAD");
 		expect(toDocumentTitle("The Story of BREAD")).toBe("The Story of BREAD");
-		expect(toDocumentTitle("BREAD Archive: Flyers")).toBe(
-			"BREAD Archive: Flyers",
-		);
+		expect(toDocumentTitle("BREAD Archive")).toBe("BREAD Archive");
+		expect(toDocumentTitle("Flyers")).toBe("Flyers · BREAD");
 	});
 
 	it("takes page titles only from literals or collection frontmatter", () => {

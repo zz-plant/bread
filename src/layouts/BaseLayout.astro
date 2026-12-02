@@ -75,9 +75,13 @@ const toAbsoluteUrl = (value: string | undefined): string | undefined => {
 	).toString();
 };
 
-const canonicalUrl = canonical
-	? toAbsoluteUrl(canonical)
-	: toAbsoluteUrl(Astro.url.pathname);
+// A noindex page (the 404 page, served at every unknown path) has no
+// address of its own to name.
+const canonicalUrl = noindex
+	? undefined
+	: canonical
+		? toAbsoluteUrl(canonical)
+		: toAbsoluteUrl(Astro.url.pathname);
 const ogImageUrl = toAbsoluteUrl(ogImage);
 const resolvedOgType = ogType ?? "website";
 const resolvedOgImageAlt = ogImageAlt ?? `${title} — ${description}`;

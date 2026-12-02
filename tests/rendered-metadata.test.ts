@@ -56,5 +56,23 @@ describe.skipIf(!existsSync(new URL("dist/client/index.html", root)))(
 				schemas(page).find((node) => node["@type"] === "BlogPosting").image,
 			).toBe("https://bread.fm/og/blog/the-story-of-bread.png");
 		});
+
+		it("builds a 404 page that names no address and links home and the archive", () => {
+			const page = html("404.html");
+			expect(page).toContain('name="robots" content="noindex, nofollow"');
+			expect(page).not.toContain('rel="canonical"');
+			expect(page).not.toContain('property="og:url"');
+			const main = page.slice(page.indexOf("<main"), page.indexOf("</main>"));
+			expect(
+				[...main.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+			).toEqual(["/", "/archive/"]);
+		});
+
+		it("asks the asset layer to serve the 404 page for unknown paths", () => {
+			const config = JSON.parse(
+				readFileSync(new URL("dist/client/wrangler.json", root), "utf8"),
+			);
+			expect(config.assets.not_found_handling).toBe("404-page");
+		});
 	},
 );

@@ -3,6 +3,8 @@
 	"name": "bread",
 	"compatibility_date": "2026-06-02",
 	"assets": {
-		"directory": "./dist"
+		"directory": "./dist",
+		// Unknown paths get dist/404.html (src/pages/404.astro) with status 404.
+		"not_found_handling": "404-page"
 	}
 }

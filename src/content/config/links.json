@@ -51,7 +51,6 @@
 	},
 	{
 		"title": "Playlists",
-		"description": "Sets and series.",
 		"href": "https://soundcloud.com/breadfm/sets",
 		"height": 300,
 		"visual": false,
@@ -67,7 +66,7 @@
 	},
 	{
 		"title": "Reposts",
-		"description": "From friends and collaborators.",
+		"description": "Tracks the crew reposted from friends and collaborators.",
 		"href": "https://soundcloud.com/breadfm/reposts",
 		"height": 300,
 		"visual": false,

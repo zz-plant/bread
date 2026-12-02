@@ -2,6 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { sitemapLastmod } from "./scripts/sitemap-lastmod.mjs";
 
 // Legacy URLs. The Cloudflare adapter writes these to `_redirects`, which
 // Workers static assets serves as HTTP 301s.
@@ -23,7 +24,16 @@ export const isSitemapPage = (page) =>
 export default defineConfig({
 	site: "https://bread.fm",
 	redirects,
-	integrations: [sitemap({ filter: isSitemapPage }), mdx()],
+	integrations: [
+		sitemap({
+			filter: isSitemapPage,
+			serialize: (item) => {
+				const lastmod = sitemapLastmod(new URL(item.url).pathname);
+				return lastmod ? { ...item, lastmod } : item;
+			},
+		}),
+		mdx(),
+	],
 	adapter: cloudflare(),
 	vite: {
 		ssr: {

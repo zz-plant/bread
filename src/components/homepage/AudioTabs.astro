@@ -51,6 +51,7 @@ const radioPlayers = [
 	},
 	{
 		...platformEmbeds.appleEpisode,
+		showMixVisual: true,
 		linkLabel: "Apple Podcasts",
 		allow: appleAllow,
 		sandbox: appleSandbox,
@@ -157,6 +158,15 @@ const radioPlayers = [
             </div>
           </div>
           <div class="embed-preview" data-title={player.title} data-height={player.height} data-allow={player.allow} data-sandbox={player.sandbox} data-embed-src={player.src} hidden></div>
+          {player.showMixVisual && (
+            <details class="mix-visual" data-mix-visual>
+              <summary>Show mix visual</summary>
+              <div class="mix-visual-projection" aria-hidden="true"></div>
+              <button class="chip mix-visual-play" type="button" hidden>
+                Play motion
+              </button>
+            </details>
+          )}
         </li>
       ))}
     </ul>
@@ -173,3 +183,81 @@ const radioPlayers = [
     </ul>
   </section>
 </article>
+
+<script>
+  const visual = document.querySelector<HTMLDetailsElement>('[data-mix-visual]');
+  const play = visual?.querySelector<HTMLButtonElement>('.mix-visual-play');
+
+  if (visual && play) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const setPlaying = (playing: boolean) => {
+      visual.toggleAttribute('data-playing', playing);
+      play.textContent = playing ? 'Pause motion' : 'Play motion';
+    };
+
+    const syncMotionPreference = () => {
+      play.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) setPlaying(false);
+    };
+
+    syncMotionPreference();
+    reducedMotion.addEventListener('change', syncMotionPreference);
+    play.addEventListener('click', () => setPlaying(!visual.hasAttribute('data-playing')));
+    visual.addEventListener('toggle', () => {
+      if (!visual.open) setPlaying(false);
+    });
+  }
+</script>
+
+<style>
+  .mix-visual {
+    margin-top: 0.9rem;
+  }
+
+  .mix-visual summary {
+    width: fit-content;
+    padding-block: 0.35rem;
+    cursor: pointer;
+  }
+
+  .mix-visual-projection {
+    position: relative;
+    overflow: hidden;
+    height: clamp(9rem, 36vw, 16rem);
+    margin-block: 0.5rem;
+    background: #1c172e;
+    isolation: isolate;
+  }
+
+  .mix-visual-projection::before {
+    position: absolute;
+    inset: -36%;
+    content: "";
+    background:
+      repeating-radial-gradient(ellipse at 44% 57%, transparent 0 1.6rem, #f1d79422 1.85rem, transparent 2.05rem),
+      radial-gradient(ellipse at 36% 58%, #00a0a0, transparent 43%),
+      radial-gradient(ellipse at 64% 49%, #ae497d, transparent 45%),
+      radial-gradient(ellipse at 50% 67%, #997548, transparent 46%);
+    animation: mix-projection-drift 32s ease-in-out infinite alternate paused;
+  }
+
+  .mix-visual[data-playing] .mix-visual-projection::before {
+    animation-play-state: running;
+  }
+
+  .mix-visual-play[hidden] {
+    display: none;
+  }
+
+  @keyframes mix-projection-drift {
+    from { transform: translate(-4%, 2%) rotate(-7deg) scale(1.02); }
+    to { transform: translate(6%, -3%) rotate(9deg) scale(1.14); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mix-visual-projection::before {
+      animation: none;
+    }
+  }
+</style>

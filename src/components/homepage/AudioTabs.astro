@@ -38,7 +38,14 @@ const appleAllow =
 const appleSandbox =
 	"allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation";
 
-const radioPlayers = [
+type RadioPlayer = Props["platformEmbeds"]["ipr"] & {
+	linkLabel: string;
+	allow?: string;
+	sandbox?: string;
+	showMixVisual?: boolean;
+};
+
+const radioPlayers: RadioPlayer[] = [
 	{
 		...platformEmbeds.ipr,
 		linkLabel: "Internet Public Radio",

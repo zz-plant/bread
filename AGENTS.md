@@ -4,7 +4,7 @@ Compact guidance for agentic development in `bread`.
 
 ## Objective
 
-`bread` is a static site for bread.fm, built with Astro and served by the `bread` Cloudflare Worker (static assets). It serves as a personal/brand site with blog content, archive pages, and OG image generation.
+`bread` is a static site for bread.fm, built with Astro and served by the `bread` Cloudflare Worker (static assets). It is a finished archive of the BREAD parties and radio show, 2015 to 2024: one story page, archive pages, and generated share images.
 
 ## Canonical Files
 
@@ -35,8 +35,8 @@ Read these next when the task needs them:
 
 - `npm run dev` — start Astro dev server
 - `npm run build` — preflight data gen + OG images + astro check + astro build
-- `npm run lint` — runs `astro check` (type/content validation, not traditional lint)
-- `npm run format` — Prettier check (not run in CI)
+- `npm run lint` — Biome check
+- `npm run format` — Biome formatting
 - `npm run preview` — preview production build locally
 - `npm run generate-types` — generate Cloudflare types via wrangler
 - `npm run check:design` — scan `src/` for UI anti-patterns (impeccable, pinned); runs as part of `npm run check`
@@ -74,9 +74,7 @@ Repository skills live in `.agents/skills/`. Prefer explicit skill invocation fo
 
 ## Working Rules
 
-- Content lives in `src/content/` — blog posts in `blog/`, archive pages in `archive/`.
-- All blog posts use MDX format with required frontmatter (title, description, date).
-- Draft posts have `draft: true` in frontmatter and should not appear in production builds.
+- Content lives in `src/content/` — the story in `blog/`, archive pages in `archive/`.
 - OG images are generated programmatically — avoid manual image creation for social cards.
 - The build process runs `scripts/generate-data.mjs`, `scripts/generate-og-images.mjs`, then `scripts/generate-responsive-images.mjs` before type checking and building.
 - Prefer updating existing components/layouts over creating new ones for small changes.
@@ -91,7 +89,6 @@ Repository skills live in `.agents/skills/`. Prefer explicit skill invocation fo
 
 ## Anti-Patterns
 
-- Do not create blog posts without proper frontmatter schema validation.
 - Do not bypass `astro check` before committing — type/content errors break CI.
 - Do not hardcode URLs — use relative paths or Astro's `site` config.
 - Do not commit generated files in `dist/` — they're build artifacts.

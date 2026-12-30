@@ -22,7 +22,7 @@ Open [http://localhost:4321](http://localhost:4321).
 | Local dev server | `bun run dev` | Runs Astro with hot reloading |
 | Type & asset checks | `bun run check` | Validates asset references and links |
 | Lint & formatting | `bun run lint` | Biome code and style checks |
-| Unit test suite | `bun test` | Vitest suite (responsive images, schemas) |
+| Unit test suite | `bun run test` | Vitest suite (responsive images, schemas) |
 | Production build | `bun run build` | Preflight data + OG cards + Astro static build |
 | Local preview | `bun run preview` | Preview production bundle in `dist/` |
 
@@ -31,9 +31,9 @@ Open [http://localhost:4321](http://localhost:4321).
 Content is organized into Astro Content Layer collections defined in `src/content.config.ts`:
 
 - **Events (`src/content/events/*.json`)**: Title, date, year, venue, lineup, status, and verification confidence (`strong`, `user-archive`, or `unverified`). Only verified events appear in the homepage chronology.
-- **Archive (`src/content/archive/*.mdx`)**: Historical deep-dives, flyer scans, radio show transcripts, and event retrospectives sorted by `order`.
+- **Archive (`src/content/archive/*.md`)**: The overview, timeline, event list and people pages, sorted by `order`.
 - **Roster (`src/content/roster/*.json`)**: Resident DJs, artists, and contributors with roles and profiles.
-- **Editorial (`src/content/blog/*.md`)**: Occasional dispatch posts and journals.
+- **Story (`src/content/blog/the-story-of-bread.md`)**: The one long piece, shown at `/story/`.
 
 ## Asset & Image Optimization Pipeline
 
@@ -46,7 +46,7 @@ To ensure sub-second page loads without incurring external CDN costs, image proc
 ## Deployment & Edge Runtime
 
 - Deployed as a Cloudflare Worker using `@astrojs/cloudflare` static asset bindings (`wrangler.jsonc`).
-- Deploys run from GitHub Actions on push to `main` after verifying `bun run lint` and `bun run build`.
+- Cloudflare Workers Builds deploys each push to `main`. There are no GitHub Actions workflows.
 
 ## Agentic Workflow
 

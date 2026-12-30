@@ -6,9 +6,9 @@ Adjacent findings discovered during work that are out of authorized scope. Do no
 |------|---------|---------------------|
 | 2026-09-24 | Several image files hold different artwork than their filenames say. `public/radio/bread-fm-botaz-dj-polo-aug-30.jpg` is the "SHL & Prawns, Wed Feb 1" Radio Valencia card; `public/bread-botaz-prawns-tf1000-2024-02-24.jpg` is the Long Bread Summer (July 10) flyer. Radio show and flyer card labels, and some event "Flyer image" source links, therefore point at the wrong art. | Done 2026-10-21: every file opened, 35 renamed to match their art (one only gained its year; two moved between `public/` and `public/radio/`), references updated. |
 | 2026-09-24 | Resident links on `/archive/radio-shows/` disagree with `src/content/roster/*.json` (e.g. Prawns SoundCloud `soundcloud.com/prawns` vs `soundcloud.com/pkj`; Adam Kraft `adamkraftneindanke` vs `adam_kraft`). | Owner confirms the right handles; then render the directory from the roster collection instead of hardcoding it. |
-| 2026-09-24 | Dead code: `src/components/homepage/StatsSidebar.astro`, `src/components/ClickHint.astro`, `src/config/navLinks.ts` (points at nonexistent `/about/`, `/events/`, `/roster/`), `src/data/flyers.ts`, `src/data/radio-shows.ts`, `createYearVenueChips` and the `quick`/`year`/`venue` filters in `eventFilters.ts`, unused `imageListStructuredData` in flyers/radio pages. | Delete in a cleanup PR. |
+| 2026-09-24 | Dead code: `src/components/homepage/StatsSidebar.astro`, `src/components/ClickHint.astro`, `src/config/navLinks.ts` (points at nonexistent `/about/`, `/events/`, `/roster/`), `src/data/flyers.ts`, `src/data/radio-shows.ts`, `createYearVenueChips` and the `quick`/`year`/`venue` filters in `eventFilters.ts`, unused `imageListStructuredData` in flyers/radio pages. | Done 2026-12-30, except the `eventFilters.ts` filters (left; `filterEvents` is in use) and `imageListStructuredData` (now used). |
 | 2026-09-24 | Roster schema drops `web` and `tw` links (Botaz's site, Cage A's Twitter) because `content.config.ts` only allows sc/ig/bc/ra. | Add the keys to the schema and render them in `PeopleTab.astro`. |
-| 2026-09-24 | `README.md` still describes a "minimal static-site starter" with a blog and `/blog/` index that no longer exist; `AGENTS.md` says `npm run lint` runs `astro check` (it runs biome). | Refresh both docs. |
+| 2026-09-24 | `README.md` still describes a "minimal static-site starter" with a blog and `/blog/` index that no longer exist; `AGENTS.md` says `npm run lint` runs `astro check` (it runs biome). | Done 2026-12-30. |
 | 2026-09-24 | `npm ci` fails with an ERESOLVE peer conflict (`@astrojs/cloudflare@14` vs `astro@7.3`); `bun install --frozen-lockfile` works. | Regenerate `package-lock.json` or drop it in favor of `bun.lock`. |
 | 2026-09-24 | Homepage nav (Archive, Flyers, Radio shows, Timeline, Story) differs from every other page (Home, Archive, Story). | Pick one nav set. |
 | 2026-10-08 | `/archive/`, `/archive/overview/`, and `/archive/people-network/` are thin (under 200 words of body text each). | Owner adds substance (who, where, what happened) to each page. |
@@ -35,7 +35,7 @@ No adjacent implementation changes included. The repo has no software changelog 
 | 2026-10-21 | BREAD #7 lists Endgame, but its flyer (Celestial Trax, Distal, Cage A + Prawns + Botaz) does not. | Owner confirms the lineup. |
 | 2026-10-21 | Toasted Trax #2's flyer gives the venue as Codeword, 917 Folsom St; the event record says "San Francisco". | Update the venue if the owner agrees. |
 | 2026-10-21 | Flyers exist for nights with no event record: BREAD #4 (Feb 15, 2016 day party), BREAD + Nightsweats (Apr 23, 2016), BREAD #13 (Feb 24, 2017, Milk Bar), and the Feb 13, 2015 pilot. | Add event JSONs with `flyer` set. |
-| 2026-10-21 | `public/radio/null` is a 1-byte file (a newline); the data script skips it by name. | Delete it. |
+| 2026-10-21 | `public/radio/null` is a 1-byte file (a newline); the data script skips it by name. | Done 2026-12-30. |
 
 ## 2026-11-10 follow-up
 

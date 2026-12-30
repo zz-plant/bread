@@ -458,7 +458,7 @@ const getPreferredImageBySlug = () => {
 		const extension = extname(filename).toLowerCase();
 		if (!supportedImageExtensions.has(extension)) continue;
 		const slug = filename.slice(0, -extension.length).toLowerCase();
-		if (!slug || slug === "null") continue;
+		if (!slug) continue;
 		const current = preferredBySlug.get(slug);
 		if (!current) {
 			preferredBySlug.set(slug, filename);

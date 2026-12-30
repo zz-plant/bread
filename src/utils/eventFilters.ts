@@ -1,37 +1,5 @@
 export const EVENTS_PER_PAGE = 50;
 
-export interface EventItem {
-	index: number;
-	year: string;
-	venue: string;
-	lineup: string;
-	title: string;
-	status: string;
-	hasSource: boolean;
-}
-
-export function createYearVenueChips(
-	container: HTMLElement,
-	items: string[],
-	filterType: string,
-): void {
-	const allChip = document.createElement("button");
-	allChip.className = "chip active";
-	allChip.textContent = "All";
-	allChip.setAttribute("data-filter", "all");
-	allChip.setAttribute("data-type", filterType);
-	container.appendChild(allChip);
-
-	items.forEach((item) => {
-		const chip = document.createElement("button");
-		chip.className = "chip";
-		chip.textContent = item;
-		chip.setAttribute("data-filter", item);
-		chip.setAttribute("data-type", filterType);
-		container.appendChild(chip);
-	});
-}
-
 export interface ActiveFilters {
 	year: string;
 	venue: string;

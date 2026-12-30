@@ -2,7 +2,7 @@
 set -euo pipefail
 BASE_URL="${1:-https://bread.fm}"
 if ! command -v curl >/dev/null 2>&1; then echo "curl is required" >&2; exit 1; fi
-endpoints=("/" "/rss.xml")
+endpoints=("/" "/archive/")
 failures=0; dns_failures=0
 for endpoint in "${endpoints[@]}"; do
   url="${BASE_URL%/}${endpoint}"; headers_file="$(mktemp)"; body_file="$(mktemp)"; curl_status=0

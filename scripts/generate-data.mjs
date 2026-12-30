@@ -239,6 +239,33 @@ const parseIsoDate = (basename) => {
 	};
 };
 
+// Copies and drafts the flyers page leaves out because it shows the picture
+// they repeat. The files keep their addresses.
+const repeatedPictures = new Set([
+	// The F8 venue logo; main-solid-300dpi.jpg is the one shown.
+	"gradient-hollow-300dpi.jpg",
+	"gradient-hollow-72dpi.jpg",
+	"gradient-solid-300dpi.jpg",
+	"gradient-solid-72dpi.jpg",
+	"main-hollow-300dpi.jpg",
+	"main-hollow-72dpi.jpg",
+	"main-solid-72dpi.jpg",
+	"white-shadow-300dpi.jpg",
+	"white-shadow-72dpi.jpg",
+	// Drafts of facebook-events-layout-by-yoconta.png.
+	"event-photo-alt.png",
+	"event-photo.png",
+	"events-alt.png",
+	"events.png",
+	// The same picture as square-graphic-pls-post-pls.png.
+	"square-graphic-pls-post-pls-copy.jpg",
+	// The same picture as gang-fatale.jpg.
+	"0003376729_10.jpg",
+	// Smaller copies of the two Grime City posters in shows/.
+	"10901339_10204662124246471_1742032655_o.jpg",
+	"10917057_805674022822803_3055111622484566104_o.jpg",
+]);
+
 const getPreferredFlyerFiles = () => {
 	const driveDirectoryPath = `${publicDir}drive/`;
 	const driveDirectoryAvailable = existsSync(driveDirectoryPath);
@@ -265,6 +292,7 @@ const getPreferredFlyerFiles = () => {
 			(basename.startsWith("bread-") || basename.startsWith("toasted-trax-"));
 		const isDriveFlyer = candidate.source === "Imported archive";
 		if (!isTopLevelFlyer && !isDriveFlyer) continue;
+		if (repeatedPictures.has(candidate.filename)) continue;
 
 		const current = preferredBySlug.get(basename);
 		if (!current) {

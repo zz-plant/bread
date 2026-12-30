@@ -54,6 +54,24 @@ const embeddedUrls = (tag: string): string[] => {
 };
 
 describe("images", () => {
+	it("sends the addresses of removed picture copies to a picture that exists", () => {
+		const rules = readFileSync(new URL("_redirects", publicDir), "utf8")
+			.split("\n")
+			.filter((line) => line.startsWith("/drive/"))
+			.map((line) => line.split(" "));
+
+		expect(rules.length).toBeGreaterThan(0);
+		for (const [source, target] of rules) {
+			const path = target.replace(":splat", "");
+			expect(existsSync(new URL(`.${path}`, publicDir)), target).toBe(true);
+			// Cloudflare follows the rule even when the file is there.
+			expect(
+				existsSync(new URL(`.${source.replace("/*", "")}`, publicDir)),
+				source,
+			).toBe(false);
+		}
+	});
+
 	it("routes every <img> in src/ through ResponsiveImage or keeps it small", () => {
 		const problems: string[] = [];
 		const sourceFiles = listFiles(new URL("src/", root)).filter(

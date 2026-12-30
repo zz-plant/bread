@@ -1,0 +1,15 @@
+# Extra copies of archive pictures, removed December 2026. Each old address goes
+# to the copy the site shows. astro.config.mjs adds the page redirects below.
+/drive/150110_helix-show_times-alt2.png /drive/shows/150110_helix-show_times-alt2.jpg 301
+/drive/bread-14-v2-ig-edit.png /drive/bread-14-v2-ig-edit.jpg 301
+/drive/bread-15-ig-v1-dark-b.png /drive/bread-15-ig-v1-dark-b.jpg 301
+/drive/bread-2-heavy-stress.png /drive/bread-2-heavy-stress.jpg 301
+/drive/bread-3-flyer_final-tabloid-edit-2.png /drive/bread-3-flyer_final-tabloid-edit-2.jpg 301
+/drive/bread-9-v3_poster.png /drive/posters/bread-9-v3_poster.jpg 301
+/drive/bread-no-4-v3_framed-3.png /drive/bread-no-4-v3_framed-3.jpg 301
+/drive/bread-x-grime-city_150213-show-2.png /drive/shows/bread-x-grime-city_150213-show-2.jpg 301
+/drive/flyers/bread-3-flyer_final-tabloid-edit-2.png /drive/bread-3-flyer_final-tabloid-edit-2.jpg 301
+/drive/posters/bread-13-poster-v4.png /drive/bread-13-poster-v4.png 301
+/drive/posters/bread-9-v3_letter.png /drive/bread-9-v3_letter.png 301
+/drive/flyers/* /drive/:splat 301
+/drive/photos/* /drive/:splat 301
